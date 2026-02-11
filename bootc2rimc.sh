@@ -87,7 +87,7 @@ rm create_runtime_policy.sh measure_bootc_files.sh
 # create the new container image
 echo "Creating new image"
 tar -czf ${TEMP_DIR}.tar.gz -C ${TEMP_DIR} .
-podman image import -m "Reference Integrity Measurements for ${IMAGE}" -q ${TEMP_DIR}.tar.gz ${OUTPUT} > /dev/null
+podman image import -m "Reference Integrity Measurements for ${IMAGE}" -q ${TEMP_DIR}.tar.gz ${OUTPUT} --change LABEL=source-image=${IMAGE} > /dev/null
 echo "New image created at ${OUTPUT}"
 
 
